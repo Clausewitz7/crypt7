@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crypt7</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="header">
+    <img src="crypt7.png" alt="Crypt7" class="logo-img" draggable="false" oncontextmenu="return false">
+    <p class="tagline">Client-side cryptography toolkit &mdash; nothing leaves your browser</p>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <label for="algorithm">Algorithm</label>
+      <select id="algorithm"></select>
+      <p id="description" class="hint"></p>
+
+      <div id="params" class="params">
+        <div class="param" data-param="shift">
+          <label for="shift">Shift</label>
+          <input type="number" id="shift" value="3" step="1">
+        </div>
+        <div class="param" data-param="keyword">
+          <label for="keyword">Keyword</label>
+          <input type="text" id="keyword" placeholder="e.g. LEMON" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="param" data-param="password">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter password" autocomplete="off">
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <label for="input">Input</label>
+      <textarea id="input" rows="7" placeholder="Type or paste your text here..." spellcheck="false"></textarea>
+
+      <div class="actions">
+        <button id="encryptBtn" class="btn primary">Encrypt</button>
+        <button id="decryptBtn" class="btn secondary">Decrypt</button>
+        <button id="swapBtn" class="btn ghost" title="Move output to input">&#8645; Swap</button>
+        <button id="clearBtn" class="btn ghost">Clear</button>
+      </div>
+
+      <div id="message" class="message" role="alert" hidden></div>
+
+      <div class="output-header">
+        <label for="output">Output</label>
+        <button id="copyBtn" class="btn small">Copy</button>
+      </div>
+      <textarea id="output" rows="7" readonly placeholder="Result will appear here..." spellcheck="false"></textarea>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
